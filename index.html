@@ -189,6 +189,17 @@
       background: var(--surface-soft);
     }
 
+    .btn-edit {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-weight: 700;
+    }
+
+    .btn-edit:hover {
+      background: #dbeafe;
+    }
+
     .btn-wa {
       background: var(--whatsapp);
       color: #fff;
@@ -1187,6 +1198,49 @@
     <div class="empty" id="emptyBox" style="display: none;">هیچ کەلوپەلەک نەهاتە دیتن.</div>
   </main>
 
+  <!-- Edit Product Modal -->
+  <div class="overlay" id="editProductOverlay">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>دەستکاریکرنا کەلوپەلی</h3>
+        <button class="btn btn-outline" type="button" id="closeEditProduct">✕</button>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 10px;">
+        هەر بها یان نڤیسین یان پشکەک کو ب خەلەتی هاتبیتە نڤیسین ل ڤێرێ راست بکە و پاشەکەفت بکە.
+      </p>
+      <form id="editProductForm" style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="field">
+          <label for="editTitleInp">ناڤێ کەلوپەلی *</label>
+          <input type="text" id="editTitleInp" required />
+        </div>
+        <div class="field">
+          <label for="editPriceInp">بها *</label>
+          <input type="text" id="editPriceInp" required />
+        </div>
+        <div class="field">
+          <label for="editCatInp">پشک *</label>
+          <select id="editCatInp" required>
+            <option value="مۆبایل و ئێکسسوارات">مۆبایل و ئێکسسوارات</option>
+            <option value="ئەلیکترۆنیات">ئەلیکترۆنیات</option>
+            <option value="مال و خێزان">مال و خێزان</option>
+            <option value="جلك و پێلاڤ">جلك و پێلاڤ</option>
+            <option value="ترۆمبێل و پارچە">ترۆمبێل و پارچە</option>
+            <option value="گشتی">گشتی</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="editWaInp">ژمارا واتسئەپا کەلوپەلی</label>
+          <input type="text" id="editWaInp" />
+        </div>
+        <div class="field">
+          <label for="editDescInp">هویرکاری و وەسف</label>
+          <textarea id="editDescInp"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" id="saveEditProductBtn">پاشەکەفتکرنا گوهۆڕینان</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Send Message to Admin Modal -->
   <div class="overlay" id="msgAdminOverlay">
     <div class="sheet">
@@ -1359,6 +1413,7 @@
     let searchTerm = "";
     let adminActive = sessionStorage.getItem("bazare_me_admin") === "1";
     let currentDetailId = null;
+    let editingProductId = null;
     let currentDetailImages = [];
     let currentImgIndex = 0;
     let unsubComments = null;
@@ -1429,6 +1484,16 @@
     const msgAdminForm = document.getElementById("msgAdminForm");
     const inboxList = document.getElementById("inboxList");
     const inboxCount = document.getElementById("inboxCount");
+
+    const editProductOverlay = document.getElementById("editProductOverlay");
+    const closeEditProduct = document.getElementById("closeEditProduct");
+    const editProductForm = document.getElementById("editProductForm");
+    const editTitleInp = document.getElementById("editTitleInp");
+    const editPriceInp = document.getElementById("editPriceInp");
+    const editCatInp = document.getElementById("editCatInp");
+    const editWaInp = document.getElementById("editWaInp");
+    const editDescInp = document.getElementById("editDescInp");
+    const saveEditProductBtn = document.getElementById("saveEditProductBtn");
 
     function notify(msg) {
       notice.textContent = msg;
@@ -1508,6 +1573,19 @@
         }
         inboxList.appendChild(card);
       });
+    }
+
+    function openEditProductModal(productId) {
+      const p = items.find((x) => x.id === productId);
+      if (!p) return;
+      editingProductId = productId;
+      editTitleInp.value = p.title || "";
+      editPriceInp.value = p.price || "";
+      editCatInp.value = cats.includes(p.category) && p.category !== "هەمی" ? p.category : "گشتی";
+      editWaInp.value = p.whatsapp || "07518171670";
+      editDescInp.value = p.description || "";
+      editProductOverlay.classList.add("open");
+      setTimeout(() => editTitleInp.focus(), 50);
     }
 
     function estimatePayloadSize(payloadObj) {
@@ -1930,6 +2008,12 @@
         if (imgs.length > 0) metaParts.push(`${imgs.length} وێنە`);
         if (vids.length > 0) metaParts.push(vids.length > 1 ? `${vids.length} ڤیدیۆ` : "ڤیدیۆ");
 
+        const adminControlsHtml = adminActive
+          ? `<button class="btn btn-edit" type="button" data-edit="${p.id}">دەستکاری</button>
+             <button class="btn btn-sold" type="button" data-sold="${p.id}">${isSold ? "بەردەستە بکە" : "هاتە فرۆتن"}</button>
+             <button class="btn btn-del" type="button" data-del="${p.id}">ژێبرن</button>`
+          : "";
+
         card.innerHTML = `
           <div class="item-media" data-open="${p.id}">
             ${media}
@@ -1944,12 +2028,7 @@
             <div class="item-actions">
               <a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener">واتسئەپ</a>
               <button class="btn btn-outline" type="button" data-open="${p.id}">هویرکاری</button>
-              ${
-                adminActive
-                  ? `<button class="btn btn-sold" type="button" data-sold="${p.id}">${isSold ? "بەردەستە بکە" : "هاتە فرۆتن"}</button>
-                     <button class="btn btn-del" type="button" data-del="${p.id}">ژێبرن</button>`
-                  : ""
-              }
+              ${adminControlsHtml}
             </div>
           </div>
         `;
@@ -1957,6 +2036,14 @@
         card.querySelectorAll("[data-open]").forEach((el) => {
           el.addEventListener("click", () => showDetail(p.id));
         });
+
+        const editBtn = card.querySelector("[data-edit]");
+        if (editBtn) {
+          editBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openEditProductModal(p.id);
+          });
+        }
 
         const soldBtn = card.querySelector("[data-sold]");
         if (soldBtn) {
@@ -2030,6 +2117,47 @@
 
       detailOverlay.classList.add("open");
     }
+
+    closeEditProduct.addEventListener("click", () => {
+      editingProductId = null;
+      editProductOverlay.classList.remove("open");
+    });
+
+    editProductForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!adminActive || !editingProductId) return;
+
+      const nextTitle = editTitleInp.value.trim();
+      const nextPrice = editPriceInp.value.trim();
+      const nextCat = editCatInp.value;
+      const nextWa = editWaInp.value.trim() || "07518171670";
+      const nextDesc = editDescInp.value.trim();
+
+      if (!nextTitle || !nextPrice) return;
+
+      saveEditProductBtn.disabled = true;
+      saveEditProductBtn.textContent = "دهێتە پاشەکەفتکرن...";
+
+      try {
+        await updateDoc(doc(db, "products", editingProductId), {
+          title: nextTitle,
+          price: nextPrice,
+          category: nextCat,
+          whatsapp: nextWa,
+          description: nextDesc,
+          updatedAt: serverTimestamp()
+        });
+        editingProductId = null;
+        editProductOverlay.classList.remove("open");
+        notify("گوهۆڕینێن کەلوپەلی ب سەرکەفتی هاتنە پاشەکەفتکرن");
+      } catch (err) {
+        console.error(err);
+        notify("کێشە د پاشەکەفتکرنا گوهۆڕینان دا چێبوو");
+      } finally {
+        saveEditProductBtn.disabled = false;
+        saveEditProductBtn.textContent = "پاشەکەفتکرنا گوهۆڕینان";
+      }
+    });
 
     prevImgBtn.addEventListener("click", () => {
       if (!currentDetailImages.length) return;
