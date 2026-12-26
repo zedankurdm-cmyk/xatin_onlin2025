@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#0d8a72" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="بازارێ مە" />
@@ -15,29 +15,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f8f7;
       --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --ink: #0f172a;
-      --muted: #64748b;
+      --surface-soft: #f2f5f4;
+      --ink: #111827;
+      --muted: #5b6572;
       --primary: #0f766e;
-      --primary-hover: #0d5e58;
-      --primary-light: #e6f4f1;
-      --accent: #0284c7;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
+      --primary-dark: #0d6860;
+      --banner-grad: linear-gradient(135deg, #108474 0%, #0d6f63 65%, #0a5a50 100%);
+      --whatsapp: #189854;
+      --whatsapp-hover: #148247;
       --danger: #dc2626;
       --sold: #b91c1c;
       --warn-bg: #fffbeb;
       --warn-border: #fcd34d;
       --warn-ink: #92400e;
-      --line: #e2e8f0;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 12px 32px rgba(15, 118, 110, 0.12);
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
+      --line: #e3e8e6;
+      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 8px 22px rgba(17, 24, 39, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
     }
 
     * {
@@ -51,112 +49,118 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.5;
       font-size: 14px;
       -webkit-tap-highlight-color: transparent;
     }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 14px 48px;
+      padding: 0 12px 44px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: #ffffff;
       border-bottom: 1px solid var(--line);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
     }
 
     .topbar-inner {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #14a38b;
+      color: #ffffff;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+      flex-shrink: 0;
     }
 
     .brand-name {
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.2;
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
+      line-height: 1.25;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .live-badge {
+    .icon-action-btn {
+      background: transparent;
+      color: #374151;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      justify-content: center;
+      gap: 2px;
+      padding: 3px 6px;
+      border-radius: 8px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .icon-action-btn:hover {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .alert-count {
+      position: absolute;
+      top: -1px;
+      right: 2px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 0 4px;
       border-radius: 999px;
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      animation: pulse-dot 2s infinite;
-    }
-
-    @keyframes pulse-dot {
-      0% { transform: scale(0.9); opacity: 0.7; }
-      50% { transform: scale(1.15); opacity: 1; }
-      100% { transform: scale(0.9); opacity: 0.7; }
+      min-width: 14px;
+      line-height: 14px;
+      text-align: center;
     }
 
     .admin-views-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      font-size: 0.78rem;
+      background: #ecfdf5;
+      color: var(--primary);
+      border: 1px solid #a7f3d0;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
@@ -167,18 +171,18 @@
     button {
       cursor: pointer;
       border: none;
-      transition: all 0.16s ease;
+      transition: 0.16s ease;
     }
 
     .btn {
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: var(--radius-sm);
       font-size: 0.78rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       text-decoration: none;
       position: relative;
     }
@@ -189,33 +193,32 @@
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background: var(--primary-dark);
     }
 
     .btn-outline {
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--line);
+      background: #ffffff;
+      color: #374151;
+      border: 1px solid #d1d5db;
     }
 
     .btn-outline:hover {
       background: var(--surface-soft);
-      border-color: #cbd5e1;
     }
 
     .btn-edit {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: #ecfdf5;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
     }
 
     .btn-edit:hover {
-      background: #dbeafe;
+      background: #ccfbf1;
     }
 
     .btn-wa {
       background: var(--whatsapp);
-      color: #fff;
+      color: #ffffff;
       font-weight: 700;
     }
 
@@ -243,30 +246,18 @@
       background: #fee2e2;
     }
 
-    .alert-count {
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 999px;
-      min-width: 16px;
-      text-align: center;
-    }
-
     .new-item-alert {
-      margin-top: 12px;
+      margin-top: 10px;
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
       color: var(--warn-ink);
       border-radius: var(--radius-md);
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      box-shadow: var(--shadow-sm);
       font-size: 0.8rem;
     }
 
@@ -275,110 +266,81 @@
     }
 
     .hero-card {
-      margin-top: 12px;
-      background: linear-gradient(135deg, #0f766e 0%, #115e59 60%, #0f172a 100%);
-      color: #fff;
+      margin-top: 10px;
+      background: var(--banner-grad);
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 250px;
-      height: 250px;
-      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
-      pointer-events: none;
+      gap: 8px;
     }
 
     .hero-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .hero-card h1 {
-      font-size: 1.25rem;
+      font-size: 1.08rem;
       font-weight: 800;
       line-height: 1.3;
     }
 
     .hero-sub {
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.76rem;
       line-height: 1.45;
       margin-top: 3px;
     }
 
+    .bio-link-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 11px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bio-link-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
     .bio-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .bio-text {
-      font-size: 0.82rem;
-      color: #fff;
-      font-weight: 500;
-      flex: 1;
-      min-width: 180px;
-      line-height: 1.45;
-    }
-
-    .bio-link-btn {
-      background: #ffffff;
-      color: var(--primary-dark);
-      padding: 6px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      white-space: nowrap;
-    }
-
-    .bio-link-btn:hover {
-      background: #f8fafc;
-      transform: translateY(-1px);
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
     }
 
     .promo-strip {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .promo-text {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #ffffff;
-      flex: 1;
-      min-width: 210px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.95);
       line-height: 1.5;
     }
 
@@ -390,36 +352,33 @@
     }
 
     .promo-wa-btn {
-      background: var(--whatsapp);
-      color: #fff;
-      padding: 7px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
+      background: #1a9b57;
+      color: #ffffff;
+      padding: 6px 13px;
+      border-radius: 7px;
+      font-size: 0.76rem;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
-      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .promo-wa-btn:hover {
-      background: var(--whatsapp-hover);
-      transform: translateY(-1px);
+      background: #158449;
     }
 
     .install-btn {
       background: #ffffff;
       color: var(--primary);
-      padding: 7px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.76rem;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.74rem;
       font-weight: 700;
       display: none;
       align-items: center;
-      gap: 6px;
-      white-space: nowrap;
+      gap: 5px;
     }
 
     .install-btn.show {
@@ -427,55 +386,53 @@
     }
 
     .filter-card {
-      margin-top: 12px;
+      margin-top: 10px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 12px 14px;
+      padding: 10px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .search-input-wrap {
+    .search-wrap {
       position: relative;
       width: 100%;
     }
 
     .search-input {
       width: 100%;
-      padding: 10px 38px 10px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
-      background: #f8fafc;
+      padding: 8px 34px 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       outline: none;
-      transition: all 0.15s ease;
     }
 
     .search-input:focus {
-      background: #fff;
+      background: #ffffff;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
     }
 
-    .search-icon-svg {
+    .search-ico {
       position: absolute;
       top: 50%;
-      right: 14px;
+      right: 11px;
       transform: translateY(-50%);
-      color: var(--muted);
+      color: #6b7280;
       pointer-events: none;
     }
 
     .cat-scroll {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
 
@@ -485,26 +442,27 @@
 
     .cat-pill {
       white-space: nowrap;
-      padding: 6px 14px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 0.78rem;
-      font-weight: 700;
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid #e5e7eb;
     }
 
     .cat-pill.active {
       background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.15);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .admin-box {
-      margin-top: 12px;
+      margin-top: 10px;
       background: var(--surface);
-      border: 2px solid rgba(15, 118, 110, 0.2);
+      border: 1.5px solid rgba(15, 118, 110, 0.25);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow-sm);
       display: none;
     }
@@ -517,22 +475,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
     .admin-top h3 {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
     }
 
     .admin-section-title {
-      margin-top: 18px;
-      margin-bottom: 12px;
-      padding-top: 14px;
+      margin-top: 16px;
+      margin-bottom: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--ink);
     }
@@ -540,17 +498,17 @@
     .inbox-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .inbox-card {
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .inbox-head {
@@ -562,13 +520,13 @@
     }
 
     .inbox-sender {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--ink);
     }
 
     .inbox-contact {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--primary);
       font-weight: 700;
     }
@@ -581,35 +539,34 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: #475569;
+      color: var(--muted);
     }
 
     .field input,
     .field select,
     .field textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: #f8fafc;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       outline: none;
-      transition: all 0.15s ease;
     }
 
     .field input[type="file"] {
@@ -622,11 +579,10 @@
     .field textarea:focus {
       background: #fff;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.08);
     }
 
     .field textarea {
-      min-height: 72px;
+      min-height: 68px;
       resize: vertical;
     }
 
@@ -641,7 +597,7 @@
       background: var(--surface-soft);
       padding: 8px;
       border-radius: var(--radius-sm);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     .preview-list.show {
@@ -650,9 +606,9 @@
 
     .preview-thumb {
       position: relative;
-      width: 72px;
-      height: 72px;
-      border-radius: var(--radius-sm);
+      width: 70px;
+      height: 70px;
+      border-radius: 9px;
       background: #fff;
       padding: 3px;
       border: 1px solid var(--line);
@@ -670,11 +626,11 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 6px 10px;
+      border-radius: 9px;
+      padding: 5px 8px;
     }
 
     .video-preview-item video {
@@ -705,11 +661,11 @@
       font-weight: 800;
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     .list-head {
-      margin: 16px 0 10px;
+      margin: 12px 0 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -717,71 +673,71 @@
     }
 
     .list-head h2 {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--ink);
+    }
+
+    .count-text {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .pill-count {
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 4px 12px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--muted);
       font-weight: 700;
     }
 
     .products {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
     }
 
     .item-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: 0.16s ease;
     }
 
     .item-card:hover {
-      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
 
     .item-card.sold-card {
-      opacity: 0.88;
-      border-color: rgba(185, 28, 28, 0.2);
+      opacity: 0.9;
+      border-color: rgba(185, 28, 28, 0.28);
     }
 
     .item-media {
       position: relative;
-      height: 200px;
-      background: #f8fafc;
+      height: 155px;
+      background: #f9fafb;
       cursor: pointer;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 5px;
     }
 
     .item-media img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: var(--radius-md);
+      border-radius: 8px;
       display: block;
-      transition: transform 0.2s ease;
-    }
-
-    .item-card:hover .item-media img {
-      transform: scale(1.02);
     }
 
     .no-photo {
@@ -789,79 +745,80 @@
       display: grid;
       place-items: center;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .badge-cat {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 7px;
+      right: 7px;
       background: rgba(255, 255, 255, 0.94);
-      color: #334155;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      color: #374151;
+      border: 1px solid #e5e7eb;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 600;
     }
 
     .badge-sold {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 7px;
+      left: 7px;
       background: var(--sold);
       color: #fff;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.68rem;
       font-weight: 800;
-      box-shadow: 0 3px 8px rgba(185, 28, 28, 0.25);
     }
 
     .badge-media-meta {
       position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(15, 23, 42, 0.8);
+      bottom: 7px;
+      left: 7px;
+      background: rgba(31, 41, 55, 0.82);
       color: #fff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .item-body {
-      padding: 12px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       flex: 1;
     }
 
     .item-title {
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.35;
+      line-height: 1.3;
       cursor: pointer;
     }
 
     .item-desc {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      line-height: 1.45;
     }
 
     .item-price {
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--primary);
       margin-top: auto;
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
     .item-price.sold-price {
@@ -878,14 +835,15 @@
     .item-actions .btn {
       flex: 1;
       padding: 6px 8px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
+      border-radius: 7px;
     }
 
     .empty {
       background: var(--surface);
       border: 1px dashed var(--line);
       border-radius: var(--radius-lg);
-      padding: 40px 16px;
+      padding: 36px 16px;
       text-align: center;
       color: var(--muted);
       font-size: 0.86rem;
@@ -897,7 +855,6 @@
       z-index: 80;
       background: rgba(15, 23, 42, 0.55);
       backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -916,7 +873,7 @@
       background: var(--surface);
       border-radius: var(--radius-lg);
       padding: 18px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
     }
 
     .sheet-head {
@@ -928,22 +885,22 @@
     }
 
     .sheet-head h3 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
     }
 
     .gallery-stage {
       background: #f8fafc;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       padding: 6px;
       margin-bottom: 8px;
     }
 
     .sheet-img {
       width: 100%;
-      max-height: 320px;
+      max-height: 330px;
       object-fit: contain;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       display: block;
     }
 
@@ -977,23 +934,23 @@
       height: 230px;
       display: block;
       border: none;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       background: #0f172a;
     }
 
     .comments {
       margin-top: 14px;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .comment {
       background: var(--surface-soft);
-      border-radius: var(--radius-sm);
-      padding: 8px 12px;
+      border-radius: 10px;
+      padding: 8px 11px;
       font-size: 0.82rem;
     }
 
@@ -1013,7 +970,7 @@
     .notif-row {
       background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       padding: 10px 12px;
       display: flex;
       align-items: center;
@@ -1044,10 +1001,10 @@
       z-index: 100;
       background: var(--ink);
       color: #fff;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      border-radius: 11px;
       font-size: 0.82rem;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
       display: none;
     }
 
@@ -1055,49 +1012,34 @@
       display: block;
     }
 
-    /* دیزاینێ ٢ ستوونی بۆ مۆبایلێ (Modern Emerald & Crisp White) */
+    /* شێوازێ ٢ ستوونی بۆ مۆبایلێ وەک وێنەیێ */
     @media (max-width: 768px) {
       .wrap {
         padding: 0 10px 36px;
       }
 
       .topbar-inner {
-        padding: 8px 10px;
+        padding: 7px 10px;
         gap: 6px;
-        justify-content: space-between;
-      }
-
-      .logo {
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-      }
-
-      .brand-name {
-        font-size: 0.96rem;
-      }
-
-      .brand-sub {
-        font-size: 0.64rem;
       }
 
       .top-actions {
-        gap: 4px;
-        width: 100%;
-        justify-content: flex-start;
+        gap: 8px;
       }
 
-      .top-actions .btn,
-      .live-badge {
-        padding: 5px 8px;
-        font-size: 0.68rem;
-        border-radius: 8px;
+      .icon-action-btn {
+        font-size: 0.62rem;
+        padding: 2px 4px;
+      }
+
+      .icon-action-btn svg {
+        width: 16px;
+        height: 16px;
       }
 
       .hero-card {
-        padding: 12px;
-        gap: 8px;
-        border-radius: var(--radius-md);
+        padding: 12px 13px;
+        gap: 7px;
       }
 
       .hero-card h1 {
@@ -1107,102 +1049,91 @@
       .hero-sub,
       .bio-text,
       .promo-text {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
       }
 
-      .bio-link-btn,
+      .bio-link-btn {
+        padding: 3px 9px;
+        font-size: 0.68rem;
+      }
+
       .promo-wa-btn,
       .install-btn {
         padding: 5px 10px;
         font-size: 0.7rem;
-        border-radius: 8px;
       }
 
       .filter-card {
-        padding: 8px 10px;
-        border-radius: var(--radius-md);
+        padding: 8px 9px;
+        gap: 8px;
       }
 
       .search-input {
-        padding: 8px 32px 8px 12px;
-        font-size: 0.8rem;
-      }
-
-      .search-icon-svg {
-        right: 11px;
-        width: 14px;
-        height: 14px;
+        padding: 7px 30px 7px 10px;
+        font-size: 0.78rem;
       }
 
       .cat-pill {
-        padding: 4px 9px;
-        font-size: 0.7rem;
+        padding: 3px 9px;
+        font-size: 0.68rem;
       }
 
-      /* گریدێ ٢ ستوونی ڕاست وەک ئایپادێ و ستایلێ یەکێ */
       .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
       }
 
-      .item-card {
-        border-radius: var(--radius-md);
-      }
-
       .item-media {
-        height: 135px;
+        height: 124px;
         padding: 4px;
       }
 
       .badge-cat {
         font-size: 0.6rem;
         padding: 1px 6px;
-        top: 6px;
-        right: 6px;
+        top: 5px;
+        right: 5px;
       }
 
       .badge-sold {
         font-size: 0.6rem;
         padding: 1px 6px;
-        top: 6px;
-        left: 6px;
+        top: 5px;
+        left: 5px;
       }
 
       .badge-media-meta {
         font-size: 0.58rem;
-        padding: 1px 5px;
-        bottom: 6px;
-        left: 6px;
+        padding: 1px 6px;
+        bottom: 5px;
+        left: 5px;
       }
 
       .item-body {
-        padding: 8px 9px;
-        gap: 4px;
+        padding: 8px 8px 9px;
+        gap: 3px;
       }
 
       .item-title {
-        font-size: 0.82rem;
-        line-height: 1.3;
+        font-size: 0.8rem;
       }
 
       .item-desc {
         font-size: 0.68rem;
-        -webkit-line-clamp: 1;
       }
 
       .item-price {
-        font-size: 0.86rem;
+        font-size: 0.84rem;
       }
 
       .item-actions {
-        gap: 4px;
-        margin-top: 3px;
+        gap: 5px;
+        margin-top: 5px;
       }
 
       .item-actions .btn {
         padding: 5px 4px;
         font-size: 0.68rem;
-        border-radius: 7px;
       }
     }
   </style>
@@ -1212,9 +1143,9 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="logo" aria-label="لۆگۆیێ بازارێ مە">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="20" r="1.6" fill="currentColor" stroke="none"></circle>
-            <circle cx="17" cy="20" r="1.6" fill="currentColor" stroke="none"></circle>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+            <circle cx="17" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
             <path d="M3 4h2.5l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.45-1.15L20.5 8H6.3"></path>
           </svg>
         </div>
@@ -1225,16 +1156,31 @@
       </div>
 
       <div class="top-actions">
-        <span class="live-badge" id="dbBadge">
-          <span class="live-dot"></span>
-          <span>پەیوەندی ب داتابەیسێ ڤە</span>
-        </span>
-        <button class="btn btn-outline" type="button" id="msgAdminBtn">نامە بۆ ئەدمینی</button>
-        <button class="btn btn-outline" type="button" id="notifBtn">
-          <span>ئاگەهداری</span>
-          <span class="alert-count" id="alertBadge" style="display: none;">0</span>
+        <button class="icon-action-btn" type="button" id="msgAdminBtn" title="نامە بۆ ئەدمینی">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 6-10 7L2 6"></path>
+          </svg>
+          <span>نامە بۆ ئەدمینی</span>
         </button>
-        <button class="btn btn-outline" type="button" id="adminBtn">چوونا ئەدمینی</button>
+
+        <button class="icon-action-btn" type="button" id="notifBtn" title="ئاگەهداری">
+          <span class="alert-count" id="alertBadge" style="display: none;">0</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>ئاگەهداری</span>
+        </button>
+
+        <button class="icon-action-btn" type="button" id="adminBtn" title="چوونا ئەدمینی">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          <span id="adminBtnLabel">چوونا ئەدمینی</span>
+        </button>
       </div>
     </div>
   </header>
@@ -1286,7 +1232,10 @@
             target="_blank"
             rel="noopener"
           >
-            فرێکرنا کەلوپەلی ب واتسئەپی
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>فرێکرنا کەلوپەلی ب واتسئەپی</span>
           </a>
           <button class="install-btn" type="button" id="installBtn">دابەزاندنا بەرنامەی</button>
         </div>
@@ -1294,8 +1243,8 @@
     </section>
 
     <section class="filter-card">
-      <div class="search-input-wrap">
-        <svg class="search-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -1410,7 +1359,7 @@
 
     <div class="list-head">
       <h2>لیستا کەلوپەلان</h2>
-      <span class="pill-count" id="countLabel">0 کەلوپەل</span>
+      <span class="count-text" id="countLabel">0 کەلوپەل</span>
     </div>
 
     <div class="products" id="productsGrid"></div>
@@ -1650,6 +1599,7 @@
     const searchBox = document.getElementById("searchBox");
     const adminBox = document.getElementById("adminBox");
     const adminBtn = document.getElementById("adminBtn");
+    const adminBtnLabel = document.getElementById("adminBtnLabel");
     const logoutBtn = document.getElementById("logoutBtn");
     const loginOverlay = document.getElementById("loginOverlay");
     const loginForm = document.getElementById("loginForm");
@@ -1673,7 +1623,6 @@
     const videoWrap = document.getElementById("videoWrap");
     const commentForm = document.getElementById("commentForm");
     const dComments = document.getElementById("dComments");
-    const dbBadge = document.getElementById("dbBadge");
     const viewsCount = document.getElementById("viewsCount");
     const installBtn = document.getElementById("installBtn");
     const notice = document.getElementById("notice");
@@ -2179,14 +2128,12 @@
     function applyAdminState() {
       if (adminActive) {
         adminBox.classList.add("open");
-        adminBtn.textContent = "ئەدمین چالاکە ✓";
-        adminBtn.classList.remove("btn-outline");
-        adminBtn.classList.add("btn-primary");
+        adminBtnLabel.textContent = "ئەدمین چالاکە";
+        adminBtn.style.color = "var(--primary)";
       } else {
         adminBox.classList.remove("open");
-        adminBtn.textContent = "چوونا ئەدمینی";
-        adminBtn.classList.remove("btn-primary");
-        adminBtn.classList.add("btn-outline");
+        adminBtnLabel.textContent = "چوونا ئەدمینی";
+        adminBtn.style.color = "#374151";
       }
       drawItems();
     }
@@ -2238,14 +2185,30 @@
             ${media}
             <span class="badge-cat">${esc(p.category || "گشتی")}</span>
             ${isSold ? `<span class="badge-sold">هاتە فرۆتن</span>` : ""}
-            ${metaParts.length ? `<span class="badge-media-meta">${metaParts.join(" • ")}</span>` : ""}
+            ${
+              metaParts.length
+                ? `<span class="badge-media-meta">
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <path d="m21 15-5-5L5 21"></path>
+                    </svg>
+                    <span>${metaParts.join(" • ")}</span>
+                  </span>`
+                : ""
+            }
           </div>
           <div class="item-body">
             <h3 class="item-title" data-open="${p.id}">${esc(p.title)}</h3>
             <p class="item-desc">${esc(p.description || "بۆ دیتنا هویرکاریان کلیک بکە.")}</p>
             <div class="item-price ${isSold ? "sold-price" : ""}">${esc(p.price)} ${isSold ? "— هاتە فرۆتن" : ""}</div>
             <div class="item-actions">
-              <a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener">واتسئەپ</a>
+              <a class="btn btn-wa" href="${waLink(p)}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>واتسئەپ</span>
+              </a>
               <button class="btn btn-outline" type="button" data-open="${p.id}">هویرکاری</button>
               ${adminControlsHtml}
             </div>
@@ -2730,12 +2693,10 @@
       query(productsCol, orderBy("createdAt", "desc")),
       (snap) => {
         items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        dbBadge.innerHTML = `<span class="live-dot"></span><span>پەیوەندی چالاکە</span>`;
         drawItems();
       },
       (err) => {
         console.error(err);
-        dbBadge.innerHTML = `<span class="live-dot" style="background:#ef4444;"></span><span>کێشە د پەیوەندیێ دا</span>`;
       }
     );
 
